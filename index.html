@@ -9,7 +9,7 @@
 <meta property="og:title" content="曼宝亲启 · 邱先生的跨年邀请函">
 <meta property="og:description" content="曼宝，借我一个拥抱好不好？明年第一秒就还你。12 月 31 日，邱先生想和你一起跨年。">
 <meta property="og:url" content="https://qiublacks.github.io/new-year-2027/">
-<meta property="og:image" content="https://qiublacks.github.io/new-year-2027/assets/og-cover.png">
+<meta property="og:image" content="https://qiublacks.github.io/new-year-2027/assets/og-cover.jpg">
 <link rel="preload" href="assets/letter.woff2" as="font" type="font/woff2" crossorigin>
 <title>曼宝亲启 · 邱先生的跨年邀请函</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ctext x='2' y='30' font-size='32'%3E💌%3C/text%3E%3C/svg%3E">
@@ -295,10 +295,20 @@ dialog{width:min(495px,92vw)}
 @media(max-width:355px){.paper .plan li{padding-left:1.8em}.paper{font-size:15.5px}}
 @media(max-height:590px) and (max-width:450px){.paper .plan{margin:.55em 0;padding:.52em 0}.paper{line-height:1.43;padding-top:22px;padding-bottom:21px}.paper .plan li+li{margin-top:.39em}}
 
+@keyframes pulseGlow{0%,100%{box-shadow:inset 0 3px 2px #fff9ea88,inset 0 -5px 7px #e983914d,0 3px 0 #df7d90,0 5px 0 #be5e80,0 10px 20px #1e153787,0 0 22px #ffa6b448}50%{box-shadow:inset 0 3px 2px #fff9ea99,inset 0 -5px 7px #e983914d,0 3px 0 #df7d90,0 5px 0 #be5e80,0 10px 22px #1e153787,0 0 38px #ffc5b880}}
+.action.puff{animation:pulseGlow 3.2s ease-in-out infinite}
+dialog.gift-modal{width:min(640px,94vw);overflow:visible;box-shadow:none;background:transparent;text-align:center}
+dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.gift-sheet{position:relative;padding:48px 0 8px}
+.gift-sheet img{width:100%;height:auto;border-radius:16px;pointer-events:auto;-webkit-touch-callout:default;user-select:auto;filter:drop-shadow(0 12px 28px #0c0829a8)}
+.gift-close{position:absolute;top:0;right:2px;width:38px;height:38px;border-radius:99px;display:grid;place-items:center;color:#fff6e2;background:#2a285caa;border:1.3px solid #fff3d688}
+.gift-close svg{width:20px}
+.gift-tip{margin-top:16px;color:#fff7e2;font-size:clamp(15px,4.1vw,19px);letter-spacing:.08em;text-shadow:0 2px 8px #120d36}
+
 </style>
 <noscript><style>
 #music,.options,.close{display:none}.bath{pointer-events:none}dialog{overflow:visible}
-dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:none}
+#letter:not([open]){display:block;position:relative;margin:20px auto;max-height:none}
 .bath{cursor:default;pointer-events:none}
 </style></noscript>
 <style>
@@ -383,6 +393,13 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
    <button type="button" class="puff" id="love">非常愿意<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27C10 22 1 15 3 8Q7-1 16 9Q24-1 29 8Q31 15 16 27Z" fill="#e8466a" stroke="#a53050" stroke-width="1.6"/></svg></button>
   </div>
  </article>
+</dialog>
+<dialog id="giftModal" class="gift-modal" aria-label="曼宝的拥抱券">
+ <div class="gift-sheet">
+  <button class="gift-close" id="giftClose" aria-label="收起拥抱券" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <img id="giftPreviewImg" alt="曼宝的拥抱券，找邱先生随时兑现，不限次">
+  <p class="gift-tip">保存拥抱券，找邱先生随时兑现</p>
+ </div>
 </dialog>
 <script>
 (() => {
@@ -564,7 +581,7 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
      c.globalAlpha=1;
      if(phone){
        c.globalCompositeOperation='destination-out';
-       c.fillStyle=shade;c.fillRect(0,.282*h,w,.115*h)
+       c.fillStyle=shade;c.fillRect(0,.265*h,w,.14*h)
      }
    }
    function start(){
@@ -591,8 +608,8 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
      w=nw;h=nh;d=ratio;soft=false;phone=w/h<.71;portrait=w/h<1.23;
      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
      c.setTransform(d,0,0,d,0,0);scale=max(.84,min(1.55,h/790,w/451));
-     shade=c.createLinearGradient(0,.285*h,0,.397*h);
-     shade.addColorStop(0,'#000c');shade.addColorStop(.38,'#000c');shade.addColorStop(1,'#0000');
+     shade=c.createLinearGradient(0,.265*h,0,.405*h);
+     shade.addColorStop(0,'#0000');shade.addColorStop(.24,'#0008');shade.addColorStop(.66,'#0008');shade.addColorStop(1,'#0000');
      shells=[];seq=0;time=1;seed=12431;
      heart=scene.classList.contains('answered')?0:null;
      spawn(true,.728,0,1);spawn(false,.497,1);
@@ -604,7 +621,8 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
      if(soft||!w||!h)return;
      const rect=scene.getBoundingClientRect();
      const x=max(w*.08,min(w*.92,clientX-rect.left));
-     const y=max(h*.12,min(h*(phone?.52:.56),clientY-rect.top));
+     let y=max(h*.12,min(h*(phone?.52:.56),clientY-rect.top));
+     if(phone&&y>h*.27&&y<h*.41)y=y<h*.34?h*.22:h*.43;
      const answered=scene.classList.contains('answered');
      const tint=answered?[1,0,3,4,1][Math.floor(rand()*5)]:Math.floor(rand()*colors.length);
      const kind=answered?(rand()<.65?3:1):(rand()<.3?3:Math.floor(rand()*3));
@@ -622,6 +640,24 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
          width:(.57+rand()*.83)*scale,phase:rand()*TAU,paint:colors[inside&&kind!==2?3:i%6===1?3:tint]});
      }
      shells.push({x,y,r,side:x<w/2?1:-1,kind,small:false,life,start:time-.02,p:colors[tint],rays,phase});
+     if(shells.length>14)shells=shells.slice(-14);
+     render();start()
+   }
+   function cuddleSpark(){
+     if(!w||!h)return;
+     const x=w*(.5+(rand()-.5)*.08),y=h*(phone?.42:.44);
+     const r=(phone?min(w*.135,h*.074):min(w*.09,h*.115))*(.9+rand()*.16);
+     const n=32,life=1.85,rays=[],phase=rand()*TAU;
+     for(let i=0;i<n+16;i++){
+       const inside=i>=n;
+       const a=phase+TAU*(i+rand()*.45)/(inside?16:n);
+       const f=r*(inside?.56:1.02)*(.988+.024*rand());
+       const dx=f*sin(a)**3,dy=-f*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))/16;
+       rays.push({bend:sin(i*9.54)*r*.006,dx,dy,fall:(.12+rand()*.1)*r*.42,
+         life:(inside?.48+.32*rand():.76+.24*rand())*life,
+         width:(.55+.65*rand())*scale,phase:rand()*TAU,paint:colors[inside||i%5===0?3:1]});
+     }
+     shells.push({x,y,r,side:1,kind:3,small:true,life,start:time-.02,p:colors[1],rays,phase});
      if(shells.length>14)shells=shells.slice(-14);
      render();start()
    }
@@ -643,7 +679,7 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
    if(reduced.addEventListener)reduced.addEventListener('change',fit);else reduced.addListener(fit);
    fit();
    if(w&&h)scene.classList.add("live");
-   return {celebrate,burstAt}
+   return {celebrate,burstAt,cuddleSpark}
  })();
  let relax;
  function cuddle(){
@@ -654,9 +690,21 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
    clearTimeout(relax);
    relax=setTimeout(()=>bath.classList.remove('surprise'),990);
  }
- $('bath').addEventListener('click',cuddle);
+ $('bath').addEventListener('click',()=>{cuddle();skyShow.cuddleSpark()});
+ const giftModal=$('giftModal'), giftPreviewImg=$('giftPreviewImg');
+ function openGiftModal(){
+   giftPreviewImg.src=coupon.currentSrc||coupon.src;
+   if(giftModal.showModal)giftModal.showModal();
+   else giftModal.setAttribute('open','');
+ }
+ function closeGiftModal(){
+   if(giftModal.close)giftModal.close();
+   else giftModal.removeAttribute('open');
+ }
+ $('giftClose').addEventListener('click',closeGiftModal);
+ giftModal.addEventListener('click',event=>{if(event.target===giftModal)closeGiftModal()});
  scene.addEventListener('click',event=>{
-   if(letter.open)return;
+   if(letter.open||giftModal.open)return;
    if(event.target.closest('button,a,.keepsake'))return;
    skyShow.burstAt(event.clientX,event.clientY);
  });
@@ -697,27 +745,22 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
    const href=gift.getAttribute('href')||'';
    if(!href)return;
    if(isWeChat){
-     if(href.startsWith('data:')){
-       event.preventDefault();
-       cuddle();
-     }
+     event.preventDefault();
+     openGiftModal();
      return;
    }
    if(isIOS){
+     event.preventDefault();
      if(pngBlob&&navigator.share&&navigator.canShare){
        try{
          const file=new File([pngBlob],'曼宝的拥抱券.png',{type:'image/png'});
          if(navigator.canShare({files:[file]})){
-           event.preventDefault();
            navigator.share({files:[file],title:'曼宝的拥抱券'}).catch(()=>{});
            return;
          }
        }catch{}
      }
-     if(href.startsWith('data:')){
-       event.preventDefault();
-       cuddle();
-     }
+     openGiftModal();
    }
  });
  function closeLetter(){
