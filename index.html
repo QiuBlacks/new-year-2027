@@ -139,7 +139,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-height:700px) and (min-width:541px){.paper{padding:24px 33px 25px;font-size:17px;line-height:1.48}}
 @media(max-width:350px){.stamp{display:none}.paper{padding:26px 19px 25px;line-height:1.48}.options button{gap:4px}.plan li{padding-left:1.86em}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 .bath {isolation:isolate;aspect-ratio:620/390;display:block;pointer-events:auto;border-radius:46%;width:min(91%,calc(var(--height)*.586));bottom:25.95%}
 .bath .layer {position:absolute;inset:0;width:100%;display:block}
 .bath .bear{transform-origin:30% 82%;animation:plushFloat 6.1s ease-in-out infinite}
@@ -208,7 +207,6 @@ dialog::backdrop{background:#17133785;-webkit-backdrop-filter:blur(4px);backdrop
  .heading{top:18.6%}
 }
 @media(min-aspect-ratio:21/10) and (min-height:630px){.scene{background-size:100% 100%}}
-@media(prefers-reduced-motion:reduce){.bath .candy{transform:rotate(9deg)}}
 
 @media(min-aspect-ratio:7/10) and (min-width:516px){
  .bath{bottom:25.2%;width:min(88%,calc(var(--height)*.574))}
@@ -285,7 +283,6 @@ dialog{width:min(495px,92vw)}
  .keepsake figcaption{margin-top:.5em;font-size:13px}
 }
 @media(min-width:541px) and (max-height:650px){.paper{font-size:16px;line-height:1.43}}
-@media(prefers-reduced-motion:reduce){.keepsake a{transform:rotate(-1.5deg)}}
 
 
 /* 兼容只支持 HTML 与 CSS 的本地文件预览 */
@@ -590,8 +587,8 @@ dialog:not([open]){display:block;position:relative;margin:20px auto;max-height:n
      const nw=scene.clientWidth,nh=scene.clientHeight;
      if(!nw||!nh)return;
      const ratio=min(2,devicePixelRatio||1,Math.sqrt(2600000/(nw*nh)));
-     if(w===nw&&h===nh&&d===ratio&&soft===reduced.matches)return;
-     w=nw;h=nh;d=ratio;soft=reduced.matches;phone=w/h<.71;portrait=w/h<1.23;
+     if(w===nw&&h===nh&&d===ratio)return;
+     w=nw;h=nh;d=ratio;soft=false;phone=w/h<.71;portrait=w/h<1.23;
      canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
      c.setTransform(d,0,0,d,0,0);scale=max(.84,min(1.55,h/790,w/451));
      shade=c.createLinearGradient(0,.285*h,0,.397*h);
