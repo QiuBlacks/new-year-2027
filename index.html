@@ -9,7 +9,7 @@
 <meta property="og:title" content="曼宝亲启 · 邱先生的跨年邀请函">
 <meta property="og:description" content="曼宝，借我一个拥抱好不好？明年第一秒就还你。12 月 31 日，邱先生想和你一起跨年。">
 <meta property="og:url" content="https://qiublacks.github.io/new-year-2027/">
-<meta property="og:image" content="https://qiublacks.github.io/new-year-2027/assets/og-cover-rj.jpg">
+<meta property="og:image" content="https://qiublacks.github.io/new-year-2027/assets/og-cover-v5.jpg">
 <link rel="preload" href="assets/letter.woff2" as="font" type="font/woff2" crossorigin>
 <title>曼宝亲启 · 邱先生的跨年邀请函</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ctext x='2' y='30' font-size='32'%3E💌%3C/text%3E%3C/svg%3E">
@@ -41,6 +41,7 @@ h1,h2,p {margin:0;font-weight:normal}
 .bath {position:absolute;bottom:26.4%;left:50%;transform:translateX(-50%);width:min(88%,calc(var(--height) * .565));pointer-events:none}
 
 .duck {position:absolute;right:-11%;bottom:1%;width:18.5%;animation:bob 4.8s ease-in-out infinite}
+.tray {position:absolute;left:-9%;bottom:-2.2%;width:22.5%;animation:bobTray 5.5s -1.6s ease-in-out infinite}
 .bath>svg {position:absolute;width:9%;top:52%;left:-4%;opacity:.63;animation:steam 5s ease-in-out infinite;filter:blur(.85px)}
 .bath>svg+svg {left:auto;right:-3.4%;top:46%;animation-delay:-2.5s}
 .pin {color:var(--warm);white-space:nowrap;text-shadow:0 1px 5px #142357,0 0 12px #10245f;top:78.7%;display:flex;align-items:center;gap:.36em;letter-spacing:.09em;font-size:clamp(18px,calc(var(--height)*.026),32px)}
@@ -59,6 +60,7 @@ h1,h2,p {margin:0;font-weight:normal}
 .bath,.date,.heading,.message,.pin,.cta{z-index:1}
 #stars i {position:absolute;width:var(--r);height:var(--r);background:#fff6bc;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 61%,0 50%,42% 41%);animation:twinkle 4.8s var(--delay) infinite ease-in-out}
 @keyframes bob {0%,100%{transform:translate(-2%,1%) rotate(-3deg)}50%{transform:translate(3%,-6%) rotate(4deg)}}
+@keyframes bobTray {0%,100%{transform:translate(1.5%,1%) rotate(2.2deg)}50%{transform:translate(-2%,-4.5%) rotate(-2.5deg)}}
 @keyframes wiggle {0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 @keyframes twinkle {0%,100%{opacity:.2;scale:.55}50%{opacity:1;scale:1.16}}
 @keyframes steam {0%,100%{opacity:.24;transform:translate(0,7%)}50%{opacity:.76;transform:translate(3%,-7%)}}
@@ -151,8 +153,8 @@ body:has(dialog[open]){overflow:hidden}
 .bath .together{display:block;width:100%;height:100%;position:absolute;inset:0}
 .bath .together:before,.bath .together:after {content:'';position:absolute;display:block;top:41%;height:45%;width:48%;border-radius:50%;background:radial-gradient(ellipse closest-side,#fffef380 5%,#f3ffff30 58%,transparent 100%);filter:blur(7px);animation:mist 8s ease-in-out infinite}
 .bath .together:before{left:-23%}.bath .together:after{right:-23%;animation-delay:-3s}
-.bath .candy {position:absolute;top:13%;left:44.6%;width:7.4%;filter:drop-shadow(0 2px 3px #8b326b38) drop-shadow(0 0 6px #ffaf9377);animation:beat 3.5s ease-in-out infinite}
-.bath .mini{left:39.7%;top:6.9%;width:4.6%;rotate:-24deg;animation-delay:-.62s}
+.bath .candy {position:absolute;top:10.5%;left:47.2%;width:7.4%;filter:drop-shadow(0 2px 3px #8b326b38) drop-shadow(0 0 6px #ffaf9377);animation:beat 3.5s ease-in-out infinite}
+.bath .mini{left:43.2%;top:3.5%;width:4.6%;rotate:-24deg;animation-delay:-.62s}
 .bath .candy svg{width:100%}
 .surprise .together .bear {animation:hug .98s cubic-bezier(.46,0,.18,1)}
 .surprise .together .bunny {animation:snuggle .98s cubic-bezier(.46,0,.18,1)}
@@ -184,6 +186,7 @@ dialog::backdrop{background:#17133785;-webkit-backdrop-filter:blur(4px);backdrop
 @media(max-aspect-ratio:7/10),(max-width:515px) {
  .bath{width:min(94%,calc(var(--height)*.565));bottom:25.7%}
  .bath .duck{right:-2%;bottom:-.5%;width:18%}
+ .bath .tray{left:-2.2%;bottom:-3.2%;width:22%}
  .bath>svg {left:-1%}
  .bath>svg+svg{right:-.5%}
  .date {top:8.4%;width:55%}
@@ -341,10 +344,11 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
   <svg viewBox="0 0 60 130" fill="none" stroke="#fff6dc" stroke-linecap="round" aria-hidden="true"><path d="M33 112C64 72 0 68 35 15" stroke-width="6"/><path d="M13 110Q15 101 5 83" stroke-width="4"/></svg>
 
   <span class="together" aria-hidden="true">
-   <img class="layer reflection" src="assets/bath-reflection-rj.webp" alt="">
-   <img class="layer bear" src="assets/bath-mouse.webp" alt="">
-   <img class="layer bunny" src="assets/bath-cat.webp" alt="">
+   <img class="layer reflection" src="assets/bath-reflection-v5.webp" alt="">
+   <img class="layer bear" src="assets/bath-mouse-v5.webp" alt="">
+   <img class="layer bunny" src="assets/bath-cat-v5.webp" alt="">
    <img class="layer surface" src="assets/bath-surface.webp" alt="">
+   <img class="tray" src="assets/bath-tray-v5.webp" alt="">
    <img class="duck" src="assets/bath-duck.webp" alt="">
    <span class="candy"><svg viewBox="0 0 72 72"><defs><radialGradient id="jam" cx=".39" cy=".23" r=".76"><stop stop-color="#ffaeb2"/><stop offset=".67" stop-color="#ff617a"/><stop offset="1" stop-color="#ed345e"/></radialGradient><g id="sugar"><path d="M35 65 C26 58 -4 35 4 18 Q15 -4 35 15 Q52 -4 65 16 C78 34 47 59 35 65Z" stroke="#ffd2b6" fill="url(#jam)" stroke-width="3"/><path d="M12 27q-1-9 8-11" stroke="#fff7e7" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="14" cy="35" r="2.5" fill="#fff6d6"/></g></defs><use href="#sugar"/></svg></span>
    <span class="candy mini"><svg viewBox="0 0 72 72"><use href="#sugar"/></svg></span>
@@ -362,7 +366,7 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
   曼宝亲启
  </div>
  <figure class="keepsake center accepted">
-  <a id="gift" href="assets/newyear-ticket-rj.png" download="曼宝的跨年券.png" aria-label="保存曼宝的跨年券"><img id="coupon" src="assets/newyear-ticket-rj.png" loading="lazy" decoding="async" alt="曼宝的跨年券，温泉烟火全包，零点还你拥抱，12.31 专属"></a>
+  <a id="gift" href="assets/newyear-ticket-v5.png" download="曼宝的跨年券.png" aria-label="保存曼宝的跨年券"><img id="coupon" src="assets/newyear-ticket-v5.png" loading="lazy" decoding="async" alt="曼宝的跨年券，温泉烟火全包，零点还你拥抱，12.31 专属"></a>
   <figcaption>保存跨年券，找邱先生兑现</figcaption>
  </figure>
  <div class="cta center waiting">
@@ -375,7 +379,7 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
 <dialog id="letter" aria-labelledby="salutation">
  <article class="paper">
   <button class="close" id="close" aria-label="收起邀请函" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-  <div class="stamp"><svg class="postmark" viewBox="0 0 100 48" fill="none" stroke="#ab5664" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><circle cx="73" cy="24" r="20"/><circle cx="73" cy="24" r="16.8"/><path d="M5 13Q15 6 28 13 T57 13 M3 19Q15 12 28 19T54 19 M7 25Q16 18 28 25T53 25 M5 31Q15 24 28 31T54 31"/><path d="M73 32Q56 18 68 17Q71 17 73 21Q78 14 82 19Q86 23 73 32Z" stroke="none" fill="#be5565"/></svg><img src="assets/stamp-rj.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="stamp"><svg class="postmark" viewBox="0 0 100 48" fill="none" stroke="#ab5664" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><circle cx="73" cy="24" r="20"/><circle cx="73" cy="24" r="16.8"/><path d="M5 13Q15 6 28 13 T57 13 M3 19Q15 12 28 19T54 19 M7 25Q16 18 28 25T53 25 M5 31Q15 24 28 31T54 31"/><path d="M73 32Q56 18 68 17Q71 17 73 21Q78 14 82 19Q86 23 73 32Z" stroke="none" fill="#be5565"/></svg><img src="assets/stamp-v5.webp" alt="" loading="lazy" decoding="async"></div>
   <h2 id="salutation" tabindex="-1" autofocus>亲爱的曼宝，</h2>
   <p><strong>12 月 31 日晚上</strong>，我想约你，<br>过一个只有我们俩的跨年夜。</p>
   <p>我负责安排，也负责买单。<br>你只管把手放进我的手心里。</p>
