@@ -362,8 +362,8 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
   曼宝亲启
  </div>
  <figure class="keepsake center accepted">
-  <a id="gift" href="assets/coupon.png" download="曼宝的拥抱券.png" aria-label="保存曼宝的拥抱券"><img id="coupon" src="assets/coupon.png" loading="lazy" decoding="async" alt="曼宝的拥抱券，找邱先生随时兑现，不限次"></a>
-  <figcaption>保存拥抱券，找邱先生兑现</figcaption>
+  <a id="gift" href="assets/coupon.png" download="曼宝的跨年券.png" aria-label="保存曼宝的跨年券"><img id="coupon" src="assets/coupon.png" loading="lazy" decoding="async" alt="曼宝的跨年券，温泉烟火全包，零点还你拥抱，12.31 专属"></a>
+  <figcaption>保存跨年券，找邱先生兑现</figcaption>
  </figure>
  <div class="cta center waiting">
   <svg class="flourish" preserveAspectRatio="none" viewBox="0 0 400 48" fill="none" stroke-linecap="round" stroke="#ffde95" stroke-width="4.2" aria-hidden="true"><path d="M31 13L20 2 M25 24L5 21 M28 35L17 41 M369 13L380 2 M375 24L395 21 M372 35L383 42"/></svg>
@@ -394,11 +394,11 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
   </div>
  </article>
 </dialog>
-<dialog id="giftModal" class="gift-modal" aria-label="曼宝的拥抱券">
+<dialog id="giftModal" class="gift-modal" aria-label="曼宝的跨年券">
  <div class="gift-sheet">
-  <button class="gift-close" id="giftClose" aria-label="收起拥抱券" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-  <img id="giftPreviewImg" alt="曼宝的拥抱券，找邱先生随时兑现，不限次">
-  <p class="gift-tip">保存拥抱券，找邱先生随时兑现</p>
+  <button class="gift-close" id="giftClose" aria-label="收起跨年券" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <img id="giftPreviewImg" alt="曼宝的跨年券，温泉烟火全包，零点还你拥抱，12.31 专属">
+  <p class="gift-tip">保存跨年券，找邱先生随时兑现</p>
  </div>
 </dialog>
 <script>
@@ -718,18 +718,18 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
    const src=coupon.getAttribute('src')||'';
    if(/\.png($|\?)/i.test(src)||src.startsWith('data:image/png')){
      gift.href=src;
-     gift.download='曼宝的拥抱券.png';
+     gift.download='曼宝的跨年券.png';
      return;
    }
    gift.href=coupon.src;
-   gift.download='曼宝的拥抱券.webp';
+   gift.download='曼宝的跨年券.webp';
    try{
      const photo=document.createElement('canvas');
      photo.width=coupon.naturalWidth;photo.height=coupon.naturalHeight;
      photo.getContext('2d').drawImage(coupon,0,0);
      const pngUrl=photo.toDataURL('image/png');
      gift.href=pngUrl;
-     gift.download='曼宝的拥抱券.png';
+     gift.download='曼宝的跨年券.png';
      coupon.src=pngUrl;
      if(photo.toBlob)photo.toBlob(b=>{pngBlob=b},'image/png');
    }catch{}
@@ -753,9 +753,9 @@ dialog.gift-modal::backdrop{background:#151233bf;-webkit-backdrop-filter:blur(7p
      event.preventDefault();
      if(pngBlob&&navigator.share&&navigator.canShare){
        try{
-         const file=new File([pngBlob],'曼宝的拥抱券.png',{type:'image/png'});
+         const file=new File([pngBlob],'曼宝的跨年券.png',{type:'image/png'});
          if(navigator.canShare({files:[file]})){
-           navigator.share({files:[file],title:'曼宝的拥抱券'}).catch(()=>{});
+           navigator.share({files:[file],title:'曼宝的跨年券'}).catch(()=>{});
            return;
          }
        }catch{}
